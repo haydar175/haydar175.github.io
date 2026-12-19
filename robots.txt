@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://haydar175.github.io/sitemap.xml

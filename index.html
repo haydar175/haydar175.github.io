@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haydr Al Haj Ali | Machine Learning Researcher, IIT Genova</title>
+<meta name="description" content="Haydr Al Haj Ali (Haydar Al Haj Ali), postdoctoral researcher in machine learning at IIT Genova, Italy: explainable AI, spiking neural networks, neuromorphic computing and edge AI. PhD, University of Genoa.">
+<meta property="og:title" content="Haydr Al Haj Ali, machine learning researcher">
+<meta property="og:description" content="Explainable AI, spiking neural networks and models small enough for the edge.">
+<link rel="canonical" href="https://haydar175.github.io/">
+<meta name="author" content="Haydr Al Haj Ali">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://haydar175.github.io/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Haydr Al Haj Ali", "alternateName": ["Haydar Al Haj Ali", "Haydr Alhajali", "Haydar Alhajali"], "url": "https://haydar175.github.io/", "jobTitle": "Postdoctoral Researcher in Machine Learning", "worksFor": {"@type": "Organization", "name": "Istituto Italiano di Tecnologia (IIT)"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Genoa"}, "address": {"@type": "PostalAddress", "addressLocality": "Genova", "addressCountry": "IT"}, "knowsAbout": ["Machine learning", "Explainable AI", "Spiking neural networks", "Neuromorphic computing", "Edge AI", "Tactile sensing", "Computer vision"], "sameAs": ["https://www.linkedin.com/in/haydar-al-haj-ali-554a36228", "https://scholar.google.com/citations?user=vhtzLTIAAAAJ", "https://github.com/haydar175", "https://www.iit.it/it/people-profile/-/people/haydr-alhajali"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e7d6b'/%3E%3Cpath d='M9 7v18M23 7v18M9 16h3.5L15 8l2.5 15 2-7H23' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..850&display=swap" rel="stylesheet">
+<style>
+/* Plan: deep teal reel (his CV teal #2e7d6b), white sections, relevance red as the one sharp accent. Archivo at wide widths for titles. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1816);--ink:light-dark(#0f201d,#e3edea);--mute:light-dark(#4b605b,#a1b6b0);--line:light-dark(#d6e1dd,#22413b);--soft:light-dark(#eef5f2,#0f2420);--teal:light-dark(#23705f,#62c2a8);--red:light-dark(#d4383d,#ff6b5e);--deep:#0c2925;--on:#eaf3f0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:760;line-height:1.05;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:20px;font-stretch:110%;line-height:1.2}
+p{margin:0 0 1em}
+a{color:var(--teal);text-underline-offset:3px}
+img{max-width:100%}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{color:var(--mute);font-size:17px;max-width:44rem;margin-top:16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);color:var(--on);background:linear-gradient(rgba(12,41,37,.92),rgba(12,41,37,0));transition:background-color .3s,color .3s}
+.nav.solid{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;font-stretch:112%;font-size:17px;min-height:44px}
+.brand svg{width:34px;height:34px;flex:none}
+.links{display:flex;align-items:center;gap:4px}
+.links a{color:inherit;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+.links a:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.links .hire{background:var(--red);color:#170707;font-weight:650;margin-left:6px}
+.links .hire:hover{background:var(--red);filter:brightness(1.08)}
+@media(max-width:820px){.links a:not(.hire){display:none}.brand span{font-size:15px}}
+</style>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Haydr Al Haj Ali, back to top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2e7d6b"/><path d="M9 7v18M23 7v18M9 16h3.5L15 8l2.5 15 2-7H23" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Haydr Al Haj Ali</span>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#papers">Publications</a><a class="hire" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+#reel{position:relative;background:var(--deep);color:var(--on)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:1}
+#cv{display:block;width:100%;height:100%}
+.chs{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.ch{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:96px max(5vw,16px) 56px}
+.ch>div{max-width:min(35rem,36vw);pointer-events:auto}
+.ch h1{font-size:clamp(40px,5.4vw,64px);font-stretch:125%;font-weight:820;margin-bottom:18px}
+.ch h2{font-size:clamp(30px,3.5vw,46px);margin-bottom:16px}
+.ch p{color:#c3d9d3;font-size:17px}
+.role{color:#8fd3c1!important;font-weight:600;font-size:16px!important}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 0}
+.tags li{border:1px solid rgba(143,211,193,.38);border-radius:999px;padding:4px 12px;font-size:14px;color:#d3e8e2}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.play{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:6px 20px 6px 6px;border-radius:999px;border:1.5px solid rgba(234,243,240,.55);background:none;color:var(--on);font:inherit;font-weight:600;cursor:pointer}
+.play b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--on);color:var(--deep)}
+.play:hover{border-color:var(--on)}
+.mail{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#ff5b4f;color:#160606;font-weight:680;text-decoration:none;transform:skewX(-6deg)}
+.mail span{transform:skewX(6deg)}
+.mail:hover{background:#ff7166}
+.rail{position:absolute;right:max(2vw,12px);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:grid;gap:2px;z-index:3}
+.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:44px;padding:0 4px;border:0;background:none;color:#86aaa1;font:inherit;font-size:14px;cursor:pointer}
+.rail button i{display:block;width:22px;height:2px;background:currentColor;transition:width .3s}
+.rail button[aria-current="true"]{color:#fff}
+.rail button[aria-current="true"] i{width:40px;background:#ff5b4f}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:14px;color:#9fc2b9;display:flex;gap:8px;align-items:center;transition:opacity .4s}
+.hint i{display:block;width:1px;height:26px;background:linear-gradient(#9fc2b9,transparent)}
+.prog{position:absolute;left:0;top:0;height:3px;width:100%;background:#ff5b4f;transform-origin:0 50%;transform:scaleX(0);display:none}
+@media(min-width:900px){.hint{left:67%}}
+@media(max-width:899px){
+  .ch{align-items:flex-end;padding:0 12px 18px}
+  .ch>div{max-width:none;width:100%;background:rgba(9,33,29,.88);padding:20px 18px;border-radius:16px;border:1px solid rgba(143,211,193,.16)}
+  .ch h1{font-size:clamp(34px,9vw,44px);margin-bottom:12px}
+  .ch h2{font-size:28px;margin-bottom:10px}
+  .ch p{font-size:16px}
+  .acts{margin-top:16px}
+  .rail,.hint{display:none}.prog{display:block}
+}
+</style>
+<section id="reel" aria-label="Research reel">
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="prog" id="prog"></div>
+    <ol class="rail" id="rail">
+      <li><button type="button" data-i="0">Signal <i></i></button></li>
+      <li><button type="button" data-i="1">Spikes <i></i></button></li>
+      <li><button type="button" data-i="2">Network <i></i></button></li>
+      <li><button type="button" data-i="3">Explain <i></i></button></li>
+      <li><button type="button" data-i="4">Edge <i></i></button></li>
+    </ol>
+    <div class="hint" id="hint"><i></i>Scroll to play the reel</div>
+  </div>
+  <div class="chs">
+    <article class="ch" id="ch-signal"><div>
+      <h1>Haydr Al Haj Ali</h1>
+      <p class="role">R&amp;D engineer and postdoctoral researcher, Istituto Italiano di Tecnologia, Genova</p>
+      <p>I build machine learning models, including spiking neural networks on neuromorphic chips, that explain their decisions and are small enough to run on edge devices.</p>
+      <div class="acts">
+        <button class="play" id="play" type="button"><b aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></b><span>Play the reel</span></button>
+        <a class="mail" href="#contact"><span>Contact me</span></a>
+      </div>
+    </div></article>
+    <article class="ch" id="ch-spikes"><div>
+      <h2>Touch, turned into spikes</h2>
+      <p>For my PhD I built an end-to-end neuromorphic tactile sensing system for human-machine interfaces. Piezoelectric sensor signals are encoded as spikes, so spiking neural networks can classify textures and touch in real time.</p>
+      <ul class="tags"><li>PVDF tactile sensors</li><li>Threshold spike encoding</li><li>Human-machine interfaces</li></ul>
+    </div></article>
+    <article class="ch" id="ch-network"><div>
+      <h2>Networks that compute in events</h2>
+      <p>I train recurrent and convolutional spiking networks on tactile and event-camera data, and deploy them on neuromorphic hardware such as Intel Loihi 2.</p>
+      <ul class="tags"><li>snnTorch and Tonic</li><li>SLAYER and NxSDK</li><li>Intel Loihi 2</li></ul>
+    </div></article>
+    <article class="ch" id="ch-explain"><div>
+      <h2>Models that show their reasoning</h2>
+      <p>I extended Layer-wise Relevance Propagation to spiking networks. Its spatiotemporal relevance maps show which inputs, at which moments, drive each decision, and they catch shortcut learning before a model ships.</p>
+      <ul class="tags"><li>LRP</li><li>Grad-CAM</li><li>Shortcut-learning detection</li></ul>
+    </div></article>
+    <article class="ch" id="ch-edge"><div>
+      <h2>Small enough for the edge</h2>
+      <p>Explanation-guided knowledge distillation passes a large model's relevance to a small student, so the compact model still looks at the right features. Then I quantize it and deploy it with ONNX or TensorFlow Lite.</p>
+      <ul class="tags"><li>Knowledge distillation</li><li>Quantization</li><li>ONNX and TFLite</li></ul>
+    </div></article>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.me img{width:132px;height:132px;border-radius:50%;display:block;margin-bottom:24px;background:var(--soft)}
+.me h2{margin-bottom:20px}
+.me p{font-size:17px;max-width:40rem}
+.facts{margin:0;display:grid;gap:0}
+.facts div{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:18px;align-items:baseline;padding:18px 0;border-top:1px solid var(--line)}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{font-size:clamp(36px,4.4vw,54px);font-weight:800;font-stretch:125%;line-height:1;color:var(--teal)}
+.facts dd{margin:0;color:var(--mute);font-size:16px}
+.facts small{display:block;margin-top:10px;color:var(--mute);font-size:13px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <div class="me">
+    <img src="data:image/webp;base64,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" alt="Portrait of Haydr Al Haj Ali" width="132" height="132">
+    <h2>Machine learning you can trust and afford to run</h2>
+    <p>I work where machine learning meets real-world signals: touch sensors, event cameras, impedance spectra and small, messy lab datasets. My focus is on models that show why they decided, keep working when the data shifts, and fit on small devices.</p>
+    <p>I hold a PhD from the University of Genoa on neuromorphic computing for tactile sensing. At IIT I work across three research groups, and I've contributed to four EU-funded projects in robotics and prosthetics, virtual reality, biodiversity and the circular economy.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>5</dt><dd>years designing, optimizing and deploying machine learning models</dd></div>
+    <div><dt>14</dt><dd>peer-reviewed publications, including IEEE Sensors Journal and IEEE Sensors Letters</dd></div>
+    <div><dt>78</dt><dd>citations and an h-index of 6 on Google Scholar</dd></div>
+    <div><dt>4</dt><dd>EU-funded R&amp;D projects</dd></div>
+  </dl>
+</div></section>
+
+<style>
+.exnav{position:sticky;top:64px;z-index:15;background:var(--bg);border-block:1px solid var(--line);padding:6px max(5vw,16px)}
+.exnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.exnav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:560}
+.exnav a:hover{background:var(--soft)}
+.exnav a[aria-current="true"]{background:var(--ink);color:var(--bg)}
+.ex{scroll-margin-top:118px}
+.ex:nth-of-type(even){background:var(--soft)}
+.exg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(28px,6vw,96px);align-items:start}
+.exh{position:sticky;top:150px}
+.gly{width:96px;height:96px;display:block;margin-bottom:22px}
+.exh h2{margin-bottom:16px}
+.exh p{color:var(--mute);font-size:17px}
+.exh .tl2{font-size:15px;color:var(--mute);margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.exh .tl2 b{display:block;color:var(--ink);font-weight:650;margin-bottom:4px}
+.meth{list-style:none;margin:0;padding:0}
+.meth li{padding:22px 0;border-top:2px solid var(--ink)}
+.meth li:last-child{border-bottom:1px solid var(--line)}
+.meth h3{font-size:clamp(19px,1.8vw,22px);margin-bottom:8px}
+.meth p{margin:0 0 6px;font-size:16.5px}
+.meth small{display:block;color:var(--mute);font-size:14px}
+.meth small a{font-weight:600}
+@media(max-width:900px){.exnav{position:static}.exg{grid-template-columns:minmax(0,1fr)}.exh{position:static}}
+</style>
+<div id="expertise">
+<section class="band" style="padding-bottom:28px"><div class="wrap">
+  <h2>Expertise</h2>
+  <p class="lede">Five areas I work in, each with the methods, tools and projects behind it.</p>
+</div></section>
+<nav class="exnav" aria-label="Expertise areas"><div class="wrap">
+  <a href="#ex-data">Data science and ML</a><a href="#ex-embedded">Embedded ML and DL</a><a href="#ex-foundation">Foundation models and LLMs</a><a href="#ex-xai">Explainable AI</a><a href="#neuro">Neuromorphic computing</a>
+</div></nav>
+
+<section class="band ex" id="ex-data"><div class="wrap exg">
+  <header class="exh">
+    <svg class="gly" viewBox="0 0 120 120" aria-hidden="true"><g fill="var(--teal)" opacity=".45"><circle cx="14" cy="94" r="4"/><circle cx="26" cy="80" r="4"/><circle cx="22" cy="100" r="4"/><circle cx="36" cy="72" r="4"/><circle cx="42" cy="84" r="4"/><circle cx="50" cy="62" r="4"/><circle cx="58" cy="50" r="4"/><circle cx="66" cy="62" r="4"/><circle cx="74" cy="42" r="4"/><circle cx="84" cy="34" r="4"/><circle cx="90" cy="46" r="4"/><circle cx="100" cy="28" r="4"/><circle cx="108" cy="18" r="4"/></g><path d="M10 100C34 80 58 56 110 18" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round"/><g fill="var(--red)"><rect x="25" y="81" width="9" height="9" rx="2"/><rect x="55" y="56" width="9" height="9" rx="2"/><rect x="86" y="32" width="9" height="9" rx="2"/></g></svg>
+    <h2>Data science and machine learning</h2>
+    <p>Most of my data is small, heterogeneous and collected in a lab, so I focus on methods that stay reliable when the data shifts.</p>
+    <p class="tl2"><b>Tools</b>Python, scikit-learn, XGBoost, LightGBM, PyTorch, TensorFlow, SQL, MATLAB, Streamlit, Power BI, Tableau</p>
+  </header>
+  <ul class="meth">
+    <li><h3>Machine learning models</h3><p>Classifiers and regressors with scikit-learn, XGBoost and LightGBM, CNNs and RNNs in PyTorch and TensorFlow, and careful handling of imbalanced datasets.</p><small>Used in plant-stress classification and tactile texture recognition</small></li>
+    <li><h3>Domain adaptation and generalization</h3><p>Linear optimal transport (LOT), CORAL and Subspace Alignment to carry models across conditions, with out-of-distribution validation to test them honestly.</p><small>Smart Agricultural Technology (2026), ApplePies 2025, polymer degradation modelling</small></li>
+    <li><h3>Principal path analysis</h3><p>Principal paths through feature space for feature extraction and early anomaly detection, combined with ElasticNet for early stress classification.</p><small>Human-machine interface signals in my PhD, and PhytoSense</small></li>
+    <li><h3>Gaussian processes and curve modelling</h3><p>Gaussian Process regression with uncertainty, double-logistic fitting and kinetic models, to predict how a process unfolds from only a few experiments.</p><small>Biochemical oxygen demand curves in the OLIWA project</small></li>
+    <li><h3>Signals and statistics</h3><p>Signal processing and feature extraction for tactile and IMU time series, impedance spectra and electrochemical signals, plus statistical testing of group and treatment effects.</p><small>Tactile sensing, bioimpedance spectroscopy, image-based experiments</small></li>
+    <li><h3>Data products</h3><p>Interactive dashboards that put a model in front of people who aren't machine learning specialists.</p><small>PhytoSense, deployed as a cloud-hosted Streamlit app</small></li>
+  </ul>
+</div></section>
+
+<section class="band ex" id="ex-embedded"><div class="wrap exg">
+  <header class="exh">
+    <svg class="gly" viewBox="0 0 120 120" aria-hidden="true"><g stroke="var(--teal)" stroke-width="4" stroke-linecap="round"><path d="M44 18v12M60 18v12M76 18v12M44 90v12M60 90v12M76 90v12M18 44h12M18 60h12M18 76h12M90 44h12M90 60h12M90 76h12"/></g><rect x="30" y="30" width="60" height="60" rx="9" fill="none" stroke="var(--teal)" stroke-width="4"/><path d="M40 62h8l5-14 7 26 6-18 4 6h10" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>Embedded machine learning and deep learning</h2>
+    <p>I take models from the training cluster down to devices with tight memory, power and latency budgets, and make them run in real time.</p>
+    <p class="tl2"><b>Tools and targets</b>ONNX, TensorFlow Lite, TensorRT, PyTorch, TensorFlow; NVIDIA Jetson, Raspberry Pi, Coral Edge TPU</p>
+  </header>
+  <ul class="meth">
+    <li><h3>Model compression</h3><p>Knowledge distillation, including explanation-guided distillation, plus quantization and ablation, to shrink models while keeping the features that matter.</p><small>Compact CNNs and SNNs at IIT</small></li>
+    <li><h3>Conversion and on-device runtimes</h3><p>Exporting trained models to ONNX and TensorFlow Lite for on-device inference, and TensorRT for NVIDIA hardware.</p><small>Real-time classifiers on embedded devices</small></li>
+    <li><h3>Real-time tactile and wearable AI</h3><p>CNN and RNN classifiers for touch modality, texture and object recognition, optimized to run on resource-constrained hardware.</p><small>TACTILITY, SysInt 2022, multisensory wearable glove at IEEE ICECS 2024</small></li>
+    <li><h3>End-to-end sensing pipelines</h3><p>From raw sensor signals through feature extraction to an embedded classifier, built for real-time inference on the device.</p><small>Tactile sensing systems for robotic and prosthetic hands, IEEE Sensors Journal (2024)</small></li>
+  </ul>
+</div></section>
+
+<section class="band ex" id="ex-foundation"><div class="wrap exg">
+  <header class="exh">
+    <svg class="gly" viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="18" width="100" height="84" rx="10" fill="none" stroke="var(--teal)" stroke-width="4"/><path d="M34 74c-8-14 4-32 20-32 10-10 30-4 32 10 10 6 6 24-8 26-10 8-34 8-44-4z" fill="var(--teal)" fill-opacity=".22" stroke="var(--teal)" stroke-width="3" stroke-dasharray="6 5"/><circle cx="62" cy="60" r="6" fill="var(--red)"/><path d="M62 44v6M62 70v6M46 60h6M72 60h6" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>
+    <h2>Foundation models and LLMs</h2>
+    <p>I use large pretrained models where they save time and labels, and adapt them to scientific images and tasks.</p>
+    <p class="tl2"><b>Tools</b>PyTorch, SAM 2, U-Net, DINOv2, Hugging Face, large language models</p>
+  </header>
+  <ul class="meth">
+    <li><h3>Promptable segmentation with SAM 2</h3><p>Using SAM 2 to pick out specific regions in time-series images of living tissue, image after image.</p><small>Image analysis pipeline at IIT</small></li>
+    <li><h3>U-Net segmentation</h3><p>U-Net models trained and validated against expert annotations, then used to measure how tissue regions change over days.</p><small>Image analysis pipeline at IIT, run on GPU clusters</small></li>
+    <li><h3>Self-supervised features</h3><p>DINOv2 features with PCA and k-means clustering, to find tissue classes without labels.</p><small>Exploratory analysis for the same pipeline</small></li>
+    <li><h3>Transfer learning</h3><p>Fine-tuning pretrained networks on small datasets, and studying how they generalize across multi-source biomedical images.</p><small>Data Science and Computational Facility, IIT</small></li>
+    <li><h3>Large language models</h3><p>Working with LLMs alongside pretrained vision networks in my research at IIT's Data Science and Computational Facility.</p><small>Data Science and Computational Facility, IIT</small></li>
+  </ul>
+</div></section>
+
+<section class="band ex" id="ex-xai"><div class="wrap exg">
+  <header class="exh">
+    <svg class="gly" viewBox="0 0 120 120" aria-hidden="true"><g fill="var(--teal)" fill-opacity=".18"><rect x="10" y="10" width="20" height="20" rx="4"/><rect x="35" y="10" width="20" height="20" rx="4"/><rect x="60" y="10" width="20" height="20" rx="4"/><rect x="85" y="10" width="20" height="20" rx="4"/><rect x="10" y="35" width="20" height="20" rx="4"/><rect x="85" y="35" width="20" height="20" rx="4"/><rect x="10" y="60" width="20" height="20" rx="4"/><rect x="85" y="60" width="20" height="20" rx="4"/><rect x="10" y="85" width="20" height="20" rx="4"/><rect x="35" y="85" width="20" height="20" rx="4"/><rect x="60" y="85" width="20" height="20" rx="4"/></g><g fill="var(--red)"><rect x="35" y="35" width="20" height="20" rx="4"/><rect x="60" y="35" width="20" height="20" rx="4" opacity=".7"/><rect x="35" y="60" width="20" height="20" rx="4" opacity=".8"/><rect x="60" y="60" width="20" height="20" rx="4"/></g><rect x="85" y="85" width="20" height="20" rx="4" fill="#5d8dff"/></svg>
+    <h2>Explainable AI</h2>
+    <p>Explanations are how I check that a model learned the task and not a shortcut, and I use them to train better models.</p>
+    <p class="tl2"><b>Tools</b>Layer-wise Relevance Propagation, Grad-CAM, ablation studies, PyTorch</p>
+  </header>
+  <ul class="meth">
+    <li><h3>Relevance and saliency maps</h3><p>LRP and Grad-CAM for convolutional and spiking networks, with ablation to confirm what the maps show.</p><small>Vision benchmarks, event-camera data, plant-stress data</small></li>
+    <li><h3>Shortcut-learning detection and mitigation</h3><p>Finding when a model relies on spurious cues, including a controlled bias-injection framework that measures how much it does.</p><small>Data Science and Computational Facility, and EDPR, IIT</small></li>
+    <li><h3>Training with explanations</h3><p>Training with Explanations Alone (TEA), a new paradigm that prevents shortcut learning by learning from explanations.</p><small><a href="https://arxiv.org/abs/2407.09788" target="_blank" rel="noopener">Preprint on arXiv (2024)</a></small></li>
+    <li><h3>Explanation-guided distillation</h3><p>Passing a teacher's relevance to smaller students, so compressed models keep relying on task-relevant features.</p><small>Deep and spiking networks at IIT</small></li>
+    <li><h3>Comparing how models decide</h3><p>Explanation heatmaps that compare the decisions of spiking and conventional networks on the same plant-stress data.</p><small>National Biodiversity Future Center</small></li>
+  </ul>
+</div></section>
+
+<style>
+#neuro{background:var(--deep);color:var(--on);scroll-margin-top:118px}
+#neuro .lede{color:#b9d3cc}
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:st}
+.steps li{position:relative;padding:0 20px 0 0;counter-increment:st}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2e7d6b;color:#fff;font-weight:750;font-stretch:120%;margin-bottom:16px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;left:40px;right:0;top:19px;height:2px;background:repeating-linear-gradient(90deg,#8fd3c1 0 6px,transparent 6px 12px);opacity:.55}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{margin:0;color:#c3d9d3;font-size:15px}
+.nx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.5vw,32px);margin:clamp(40px,5vw,64px) 0 0;padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(143,211,193,.22)}
+.nx dt{font-weight:650;color:#fff;margin-bottom:6px}
+.nx dd{margin:0;color:#c3d9d3;font-size:15px}
+@media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;padding:0}.steps li::before{margin:0;grid-row:span 2}.steps li::after{left:19px;right:auto;top:44px;bottom:-22px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#8fd3c1 0 6px,transparent 6px 12px)}}
+.xs{margin-top:clamp(40px,5vw,64px);padding-top:clamp(28px,4vw,44px);border-top:1px solid rgba(143,211,193,.22)}
+.xs h3{font-size:clamp(24px,2.6vw,32px);font-stretch:122%;margin-bottom:22px}
+.xs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.5vw,32px)}
+.xs li{border-top:2px solid #8fd3c1;padding-top:14px;color:#c3d9d3;font-size:15px}
+.xs b{display:block;color:#fff;font-size:18px;font-stretch:110%;margin-bottom:6px}
+@media(max-width:1000px){.xs ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.nx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.nx{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.xs ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="neuro"><div class="wrap">
+  <svg class="gly" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#8fd3c1" stroke-width="4" stroke-linecap="round"><path d="M14 30v-10M34 30v-10M42 30v-10M78 30v-10M100 30v-10M22 62v-10M54 62v-10M62 62v-10M70 62v-10M96 62v-10M18 94v-10M46 94v-10M84 94v-10M92 94v-10"/></g><path d="M8 30h104M8 62h104M8 94h104" stroke="#8fd3c1" stroke-opacity=".3" stroke-width="2"/><path d="M54 62v-10M62 62v-10M70 62v-10" stroke="#ff5b4f" stroke-width="4" stroke-linecap="round"/></svg>
+  <h2>Embedded neuromorphic computing</h2>
+  <p class="lede">Spiking neural networks from sensor to chip: I encode signals as spikes, train SNNs, deploy them on Intel Loihi 2, and make them explainable and compact. This spans my PhD and my time in IIT's Event-Driven Perception for Robotics group.</p>
+  <ol class="steps">
+    <li><h3>Encode</h3><p>Tactile signals from PVDF sensors become spike trains through threshold encoding.</p></li>
+    <li><h3>Train</h3><p>Recurrent and convolutional SNNs in snnTorch and Tonic, tuned with large HPC sweeps across architectures and time-bin counts.</p></li>
+    <li><h3>Deploy</h3><p>Recurrent SNNs quantized with SLAYER and mapped onto Intel Loihi 2 with NxSDK.</p></li>
+    <li><h3>Explain</h3><p>LRP for SNNs gives spatiotemporal relevance maps, and a bias-injection framework measures shortcut learning.</p></li>
+    <li><h3>Compress</h3><p>LRP-based knowledge distillation passes a teacher's relevance to a smaller student SNN that generalizes better.</p></li>
+  </ol>
+  <dl class="nx">
+    <div><dt>Event-based data</dt><dd>DVSGesture, N-MNIST and CIFAR10-DVS, and tactile signals from PVDF and piezoresistive sensors</dd></div>
+    <div><dt>Neuromorphic tools</dt><dd>snnTorch, Tonic, SLAYER and NxSDK</dd></div>
+    <div><dt>Hardware</dt><dd>Intel Loihi 2, through membership of the Intel Neuromorphic Research Community</dd></div>
+    <div><dt>Related papers</dt><dd>IEEE Sensors Journal (2024), PRIME 2023, IEEE ICECS 2022 and ApplePies 2025</dd></div>
+  </dl>
+  <div class="xs">
+    <h3>Explainable spiking networks</h3>
+    <ul>
+      <li><b>Relevance for SNNs</b>Layer-wise Relevance Propagation adapted to spiking networks, giving spatiotemporal relevance maps of spike-based decisions on event-camera data.</li>
+      <li><b>Measuring shortcuts</b>A controlled bias-injection framework that detects and quantifies shortcut learning in SNNs.</li>
+      <li><b>Robust fine-tuning</b>Differentiable LRP that penalizes relevance on spurious features while fine-tuning, to make SNNs more robust.</li>
+      <li><b>Relevance-guided distillation</b>LRP-based knowledge distillation that compresses SNNs while improving generalization and countering shortcut learning.</li>
+    </ul>
+  </div>
+</div></section>
+
+</div>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:40px;padding:clamp(20px,4vw,48px);background:var(--deep);color:var(--on);border-radius:20px}
+.feat h3{font-size:clamp(26px,3vw,38px);font-stretch:122%;margin-bottom:14px}
+.feat p{color:#c3d9d3}
+.feat .meta{color:#8fd3c1;font-size:15px}
+.live{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--on);color:var(--deep);font-weight:680;text-decoration:none}
+.live i{width:10px;height:10px;border-radius:50%;background:#ff5b4f;box-shadow:0 0 0 4px rgba(255,91,79,.25)}
+.live:hover{background:#fff}
+.nyq{width:100%;height:auto;display:block}
+.nyq text{font:14px Archivo,Arial,sans-serif;fill:#cfe5df}
+.nyq .ax{stroke:#4f7d73;stroke-width:1.2}
+.cap{font-size:13px;color:#8fb3aa;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:clamp(32px,4vw,56px)}
+.grid article{border-top:2px solid var(--ink);padding-top:18px}
+.grid h3{margin-bottom:10px}
+.grid p{color:var(--mute);margin-bottom:10px}
+.grid .out{color:var(--ink);font-size:15px;font-weight:560;margin:0}
+.grid .out a{font-weight:600}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <h2>Selected projects</h2>
+  <p class="lede">From research prototypes to a deployed tool, each with a paper or a working demo behind it.</p>
+  <div class="feat">
+    <div>
+      <h3>PhytoSense</h3>
+      <p>An interactive tool that detects plant stress early from bioimpedance spectroscopy, before visible symptoms appear. It combines ElasticNet classification with principal-path analysis, and it's deployed as a live web app.</p>
+      <p class="meta">National Biodiversity Future Center, Smart Materials group at IIT. Related paper on generalization under distribution shift in Smart Agricultural Technology (2026).</p>
+      <a class="live" href="https://bioimpedance-plant-stress-dashboard-9kwcagywp7zqoeya3xnjqm.streamlit.app/" target="_blank" rel="noopener"><i></i>Open the live demo</a>
+    </div>
+    <figure style="margin:0">
+      <svg class="nyq" viewBox="0 0 520 300" role="img" aria-label="Schematic impedance spectra: three arcs for healthy, water-stressed and iron-stressed plants">
+        <line class="ax" x1="40" y1="260" x2="500" y2="260"/><line class="ax" x1="40" y1="260" x2="40" y2="24"/>
+        <text x="500" y="284" text-anchor="end">real impedance</text>
+        <text x="48" y="22">imaginary impedance</text>
+        <path d="M70 258 C 110 70, 300 70, 350 258" fill="none" stroke="#8fd3c1" stroke-width="3"/>
+        <path d="M70 258 C 120 20, 400 20, 470 258" fill="none" stroke="#ff5b4f" stroke-width="3"/>
+        <path d="M70 258 C 100 120, 220 120, 250 258" fill="none" stroke="#e6c35c" stroke-width="3" stroke-dasharray="7 6"/>
+        <text x="210" y="102">healthy</text>
+        <text x="300" y="52">water stress</text>
+        <text x="132" y="190">iron stress</text>
+      </svg>
+      <figcaption class="cap">Schematic of the idea: stress changes the shape of a plant's impedance spectrum, and the model reads those changes.</figcaption>
+    </figure>
+  </div>
+  <div class="grid">
+    <article><h3>Explanation-guided distillation</h3><p>Transfers a teacher network's relevance (LRP) to smaller students, for both deep and spiking networks, so compressed models keep relying on task-relevant features and resist shortcut learning.</p><p class="out">IIT, Data Science and EDPR groups</p></article>
+    <article><h3>Relevance for spiking networks</h3><p>LRP for SNNs trained on event-camera data (DVSGesture, N-MNIST, CIFAR10-DVS) that produces spatiotemporal relevance maps, plus a bias-injection framework to measure shortcut learning and differentiable LRP that penalizes spurious features during fine-tuning.</p><p class="out">IIT, Event-Driven Perception for Robotics</p></article>
+    <article><h3>Training with Explanations Alone</h3><p>A new training paradigm that prevents shortcut learning by learning from explanations, developed with colleagues at IIT.</p><p class="out"><a href="https://arxiv.org/abs/2407.09788" target="_blank" rel="noopener">Read the preprint on arXiv (2024)</a></p></article>
+    <article><h3>Domain adaptation for neuromorphic touch</h3><p>Linear optimal transport for domain adaptation in neuromorphic tactile texture classification, so that a model trained under one set of conditions transfers to another.</p><p class="out">ApplePies 2025</p></article>
+    <article><h3>Biodegradation modelling</h3><p>Predicts biochemical oxygen demand curves for PLA and olive-waste biopolymers with double-logistic fitting and Gaussian Process regression, backed by domain adaptation (LOT, CORAL, Subspace Alignment) and out-of-distribution validation on small datasets.</p><p class="out">OLIWA project, ongoing</p></article>
+    <article><h3>Deep learning on tiny devices</h3><p>CNN and RNN classifiers for dynamic touch modalities and object recognition, optimized to run in real time on resource-constrained embedded hardware.</p><p class="out">SysInt 2022 and IEEE ICECS 2024</p></article>
+  </div>
+</div></section>
+
+<style>
+#funding{padding-top:0}
+.tl{margin-top:28px}
+.axis,.row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:16px;align-items:center}
+.axis div{position:relative;height:26px;color:var(--mute);font-size:13px}
+.axis div span{position:absolute;top:0;transform:translateX(-50%)}
+.row{padding:12px 0;border-top:1px solid var(--line)}
+.row h3{font-size:17px}
+.row small{display:block;color:var(--mute);font-size:14px;font-weight:400;font-stretch:100%;margin-top:4px;line-height:1.4}
+.track{position:relative;height:30px;border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 calc(16.66% - 1px),var(--line) calc(16.66% - 1px) 16.66%)}
+.track b{position:absolute;top:4px;bottom:4px;border-radius:5px;background:var(--teal)}
+.track b.now{background:linear-gradient(90deg,var(--teal) 70%,var(--red))}
+@media(max-width:700px){.axis,.row{grid-template-columns:minmax(0,1fr)}.axis>i{display:none}.row{gap:8px}}
+</style>
+<section class="band" id="funding"><div class="wrap">
+  <h2>Funded research</h2>
+  <p class="lede">Four EU-funded projects since 2021, each with a clear machine learning role.</p>
+  <div class="tl" id="tl">
+    <div class="axis"><i></i><div id="years"></div></div>
+  </div>
+</div></section>
+
+<style>
+#experience{background:var(--soft)}
+.xp{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:40px}
+.job{position:relative;padding:0 0 32px 28px;border-left:2px solid var(--line)}
+.job::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.job.cur::before{background:var(--red);border-color:var(--red)}
+.when{display:block;color:var(--mute);font-size:15px;margin-bottom:6px}
+.job h3{font-size:22px;margin-bottom:4px}
+.org{font-weight:600;margin-bottom:14px}
+.grp{margin:14px 0 0}
+.grp b{display:block;font-weight:650;margin-bottom:4px}
+.grp ul{margin:0;padding-left:20px;color:var(--mute)}
+.grp li{margin-bottom:4px}
+.edu{list-style:none;padding:0;margin:0}
+.edu li{padding:16px 0;border-top:1px solid var(--line)}
+.edu h3{font-size:18px;margin-bottom:4px}
+.edu p{margin:0;color:var(--mute);font-size:15px}
+.side h3.k{font-size:22px;margin-bottom:12px}
+.skills{margin-top:36px}
+.skills dl{margin:0}
+.skills dt{font-weight:650;margin-top:14px}
+.skills dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.xp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="xp">
+    <div>
+      <div class="job cur">
+        <span class="when">Nov 2024 to present</span>
+        <h3>Postdoctoral Researcher</h3>
+        <p class="org">Istituto Italiano di Tecnologia (IIT), Genova</p>
+        <div class="grp"><b>Data Science and Computational Facility</b><ul>
+          <li>Compress deep networks with explanation-guided knowledge distillation, transferring the teacher's LRP relevance to smaller students.</li>
+          <li>Develop explainable-AI methods that detect and mitigate shortcut learning on vision benchmarks.</li>
+          <li>Study how neural networks generalize across multi-source biomedical imaging datasets; work with pretrained networks, transfer learning and LLMs.</li></ul></div>
+        <div class="grp"><b>Smart Materials</b><ul>
+          <li>Lead the group's machine learning and data science for sensing and biopolymer research.</li>
+          <li>Design robust pipelines for small, heterogeneous experimental datasets, combining domain adaptation (LOT, CORAL, Subspace Alignment), out-of-distribution validation and Gaussian Process regression to predict polymer degradation.</li>
+          <li>Built and deployed PhytoSense for early plant-stress classification from bioimpedance.</li></ul></div>
+        <div class="grp"><b>Event-Driven Perception for Robotics, Nov 2024 to Dec 2025</b><ul>
+          <li>Developed LRP for SNNs trained on event-camera data (DVSGesture, N-MNIST, CIFAR10-DVS), producing spatiotemporal relevance maps of spike-based decisions.</li>
+          <li>Designed a controlled bias-injection framework to detect and quantify shortcut learning in SNNs.</li>
+          <li>Implemented differentiable LRP for SNN fine-tuning, penalizing relevance on spurious features to improve robustness.</li>
+          <li>Built an LRP-based knowledge distillation framework that compresses SNNs while improving generalization.</li>
+          <li>Built the full SNN training pipeline in snnTorch and Tonic, and ran large hyperparameter sweeps on HPC (SLURM) across architectures and time-bin counts.</li></ul></div>
+      </div>
+      <div class="job">
+        <span class="when">Nov 2021 to Oct 2024</span>
+        <h3>PhD Researcher</h3>
+        <p class="org">University of Genoa, COSMIC lab</p>
+        <div class="grp"><ul>
+          <li>Designed and developed an end-to-end neuromorphic tactile sensing system for human-machine interfaces, from sensor signals to spike-based classification.</li>
+          <li>Deployed recurrent SNNs for texture classification on Intel Loihi 2, using SLAYER for quantization and NxSDK for mapping onto the chip.</li>
+          <li>Built classical ML models and deep-learning baselines (CNNs, RNNs), and deployed optimized models on resource-constrained devices.</li>
+          <li>Applied signal processing and principal-path analysis for feature extraction and early anomaly detection.</li></ul></div>
+      </div>
+    </div>
+    <div class="side">
+      <h3 class="k">Education</h3>
+      <ul class="edu">
+        <li><h3>PhD, Interactive and Cognitive Environments</h3><p>University of Genoa, 2021 to 2024. Joint Doctorate, 37th cycle, supervised by Prof. Maurizio Valle. Thesis: Neuromorphic Computing for Tactile Sensing Systems on Resource-Constrained Edge Devices.</p></li>
+        <li><h3>MSc, Biomedical Engineering</h3><p>Lebanese International University, Sidon, 2019 to 2021</p></li>
+        <li><h3>BSc, Electronics Engineering</h3><p>Lebanese International University, Nabatiye, 2016 to 2019. Biomedical emphasis.</p></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pubs{list-style:none;padding:0;margin:36px 0 0}
+.pubs li{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.pubs .yr{font-size:28px;font-weight:800;font-stretch:125%;color:var(--teal);line-height:1.1}
+.pubs .t{font-weight:620;font-size:17px;line-height:1.35;margin-bottom:6px}
+.pubs .a{color:var(--mute);font-size:15px;margin:0}
+.pubs .a strong{color:var(--ink);font-weight:620}
+.pubs .v{font-size:15px;margin:4px 0 0}
+.scholar{display:inline-flex;align-items:center;min-height:46px;margin-top:24px;padding:0 18px;border:2px solid var(--ink);border-radius:10px;color:var(--ink);font-weight:650;text-decoration:none}
+.scholar:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:600px){.pubs li{grid-template-columns:minmax(0,1fr);gap:4px}.pubs .yr{font-size:20px}}
+</style>
+<section class="band" id="papers"><div class="wrap">
+  <h2>Publications</h2>
+  <p class="lede">Selected journal articles and conference papers. The full list, with citations, is on Google Scholar.</p>
+  <ol class="pubs" id="pubs"></ol>
+  <a class="scholar" href="https://scholar.google.com/citations?user=vhtzLTIAAAAJ" target="_blank" rel="noopener">See all publications on Google Scholar</a>
+</div></section>
+
+<style>
+#service{background:var(--soft)}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.svc h3{font-size:18px;margin-bottom:8px}
+.svc p{color:var(--mute);font-size:15px;margin:0}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.svc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="service"><div class="wrap">
+  <h2>Beyond the lab bench</h2>
+  <div class="svc">
+    <div><h3>Peer review</h3><p>IEEE Sensors Journal, IEEE Sensors Letters and Communications Engineering (Nature Portfolio, since 2025); IEEE ICECS and BioCAS conferences since 2022.</p></div>
+    <div><h3>Community</h3><p>Member of the Intel Neuromorphic Research Community, with access to Intel Loihi 2 neuromorphic hardware.</p></div>
+    <div><h3>Mentoring</h3><p>Supported PhD research at the University of Genoa on neuromorphic computing for human-machine interfaces, eye-gaze detection and human pose estimation.</p></div>
+    <div><h3>Languages</h3><p>Arabic, native. English, C1 (reading C2). Italian, A2.</p></div>
+  </div>
+</div></section>
+
+<style>
+#contact{background:#2e7d6b;color:#fff}
+#contact h2{font-size:clamp(34px,5vw,60px);font-stretch:125%;font-weight:820}
+#contact .lede{color:#d8eee8}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:32px}
+.addr a{color:#fff;font-size:clamp(20px,2.6vw,30px);font-weight:650;font-stretch:108%;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:none;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.14)}
+.out-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.out-links a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:#0c2925;color:#fff;font-weight:620;text-decoration:none}
+.out-links a:hover{background:#071a17}
+.where{margin-top:28px;color:#d8eee8}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p class="lede">Open to roles in machine learning, explainable AI and edge AI, and to research collaborations.</p>
+  <div class="addr">
+    <a href="mailto:Haydar_HajAli@outlook.com">Haydar_HajAli@outlook.com</a>
+    <button class="copy" id="copy" type="button">Copy email address</button>
+  </div>
+  <ul class="out-links">
+    <li><a href="https://www.linkedin.com/in/haydar-al-haj-ali-554a36228" target="_blank" rel="noopener">LinkedIn</a></li>
+    <li><a href="https://www.iit.it/it/people-profile/-/people/haydr-alhajali" target="_blank" rel="noopener">IIT profile</a></li>
+    <li><a href="https://scholar.google.com/citations?user=vhtzLTIAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+    <li><a href="https://github.com/haydar175" target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
+  <p class="where">Based in Genova, Italy.</p>
+</div></section>
+<footer><span>© 2026 Haydr Al Haj Ali</span><a href="#top">Back to top</a></footer>
+
+<script>
+{
+/* ---------- content lists ---------- */
+const pubs=[
+ [2026,"On Generalization and Distributional Shift in Water and Iron Plant Stress Classification Using Bioimpedance Spectroscopy","<strong>Al Haj Ali, H.</strong>, Ibba, P., Petti, L., Fragouli, D., Bartolozzi, C., Decherchi, S., et al.","Smart Agricultural Technology, 102510"],
+ [2025,"Linear Optimal Transport for Domain Adaptation in Neuromorphic Tactile Texture Classification","Hamadi, L., Yaacoub, M., <strong>Al Haj Ali, H.</strong>, Valle, M., Abbass, Y.","Applications in Electronics Pervading Industry, Environment and Society (ApplePies)"],
+ [2024,"Neuromorphic Tactile Sensing System for Textural Features Classification","<strong>Al Haj Ali, H.</strong>, Abbass, Y., Gianoglio, C., Ibrahim, A., Oh, C., Valle, M.","IEEE Sensors Journal, 24(10), 17193 to 17207"],
+ [2024,"Texture Perception Using Tactile Sensing Glove Based on PVDF Sensors and Machine Learning","Abbass, Y., Gianoglio, C., <strong>Al Haj Ali, H.</strong>, Saleh, M., Valle, M.","IEEE Sensors Letters, 8(7), 1 to 4"],
+ [2024,"Training with Explanations Alone: A New Paradigm to Prevent Shortcut Learning","Bassi, P. R. A. S., <strong>Al Haj Ali, H.</strong>, Cavalli, A., Decherchi, S.","arXiv:2407.09788"],
+ [2024,"Multisensory Wearable Glove for Object Recognition Based on Embedded Machine Learning","Yaacoub, M., <strong>Al Haj Ali, H.</strong>, Gianoglio, C., Valle, M., Ibrahim, A.","31st IEEE International Conference on Electronics, Circuits and Systems (ICECS)"],
+ [2023,"Assessment of Recurrent Spiking Neural Networks on Neuromorphic Accelerators for Naturalistic Texture Classification","<strong>Al Haj Ali, H.</strong>, Dabbous, A., Ibrahim, A., Valle, M.","18th Conference on Ph.D. Research in Microelectronics and Electronics (PRIME), 285 to 288"],
+ [2022,"Spiking Neural Network Based on Threshold Encoding for Texture Recognition","<strong>Al Haj Ali, H.</strong>, Dabbous, A., Ibrahim, A., Valle, M.","29th IEEE International Conference on Electronics, Circuits and Systems (ICECS)"],
+ [2022,"Resource-Constrained Implementation of Deep Learning Algorithms for Dynamic Touch Modality Classification","<strong>Al Haj Ali, H.</strong>, Gianoglio, C., Ibrahim, A., Valle, M.","International Conference on System-Integrated Intelligence (SysInt), 105 to 115, Springer"],
+ [2022,"Convolutional Neural Networks Based Tactile Object Recognition for Tactile Sensing System","Ibrahim, A., <strong>Al Haj Ali, H.</strong>, Hassan, M. H., Valle, M.","Applications in Electronics Pervading Industry, Environment and Society (ApplePies)"]
+];
+document.getElementById('pubs').innerHTML=pubs.map(p=>`<li><span class="yr">${p[0]}</span><div><p class="t">${p[1]}</p><p class="a">${p[2]}</p><p class="v">${p[3]}</p></div></li>`).join('');
+
+const proj=[
+ ["TACTILITY","EU H2020. Spiking and deep neural networks for tactile data; texture and touch-modality classifiers.",2021,11,2022,7],
+ ["IntelliMan","Horizon Europe. Neuromorphic tactile perception and SNN classification for robotic and prosthetic hands.",2022,9,2024,10],
+ ["NBFC","PNRR, NextGenerationEU. Machine learning for early plant-stress detection.",2024,11,0,0],
+ ["OLIWA","Data-driven modelling of PLA and olive-waste biodegradation.",2026,1,0,0]
+];
+const A0=2021*12+6, A1=2027*12+6, span=A1-A0;
+const now=new Date(), nowM=now.getFullYear()*12+now.getMonth()+1;
+const pct=m=>Math.max(0,Math.min(100,(m-A0)/span*100));
+const yrs=document.getElementById('years');
+yrs.innerHTML=[2022,2023,2024,2025,2026,2027].map(y=>`<span style="left:${pct(y*12+1)}%">${y}</span>`).join('');
+document.getElementById('tl').insertAdjacentHTML('beforeend',proj.map(p=>{
+  const s=p[2]*12+p[3], open=!p[4], e=open?nowM:p[4]*12+p[5];
+  const lab=`${['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[3]]} ${p[2]} to ${open?'present':['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][p[5]]+' '+p[4]}`;
+  return `<div class="row"><h3>${p[0]}<small>${lab}</small></h3><div><div class="track"><b class="${open?'now':''}" style="left:${pct(s)}%;width:${pct(e)-pct(s)}%"></b></div><small style="display:block;color:var(--mute);font-size:14px;margin-top:6px">${p[1]}</small></div></div>`;
+}).join(''));
+
+
+/* expertise sub-navigation */
+const exA=[...document.querySelectorAll('.exnav a')];
+const exio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;exA.forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'true':'false'))}})},{rootMargin:'-35% 0px -60% 0px'});
+exA.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)exio.observe(t)});
+/* ---------- copy email ---------- */
+const cb=document.getElementById('copy');
+cb.addEventListener('click',()=>{
+  const done=t=>{cb.textContent=t;setTimeout(()=>cb.textContent='Copy email address',2200)};
+  try{navigator.clipboard.writeText('Haydar_HajAli@outlook.com').then(()=>done('Email address copied'),()=>done('Select the address to copy it'))}catch(e){done('Select the address to copy it')}
+});
+
+/* ---------- reel ---------- */
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const reel=document.getElementById('reel'), nav=document.getElementById('nav');
+const hint=document.getElementById('hint'), prog=document.getElementById('prog');
+const railB=[...document.querySelectorAll('#rail button')];
+const mq=matchMedia('(prefers-reduced-motion: reduce)');
+const C={bg1:'#0b2723',bg2:'#123d36',dots:'rgba(143,211,193,.07)',trace:'#8fd3c1',spike:'#f1f7f4',node:'#2e7d6b',nodeEdge:'#9ad8c6',edge:'rgba(159,216,200,',pos:'#ff5b4f',neg:'#5d8dff',chip:'#1a4b43',chip2:'#10342e',pin:'#8db7ad',label:'rgba(214,234,228,.78)'};
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const ss=t=>{t=cl(t);return t*t*(3-2*t)}, seg=(p,a,b)=>ss((p-a)/(b-a)), frac=x=>x-Math.floor(x);
+const rnd=i=>frac(Math.sin(i*127.1+311.7)*43758.5453);
+let W=0,H=0,dpr=1,P=0,T=0,vis=true,lastTs=0,raf=0;
+
+const G={x:.42,y:.70,step:.093,cell:.075};
+const taxels=[];
+for(let r=0;r<4;r++)for(let c=0;c<4;c++){const d=Math.hypot(c-1.7,r-1.4);taxels.push({x:G.x+(c-1.5)*G.step,y:G.y+(r-1.5)*G.step,act:Math.exp(-d*d/2.2),r,c})}
+const rows=[0,1,2,3].map(i=>({y:.40+i*.105,amp:[.55,1,.85,.45][i],ph:i*1.7,k:[19,23,17,27][i],n:[6,11,9,4][i],rel:[.35,1,.75,.2][i]}));
+const layers=[{x:2.25,n:6},{x:2.55,n:7},{x:2.85,n:5},{x:3.12,n:3}];
+const nodes=[];
+layers.forEach((L,li)=>{const sp=(L.n-1)*.085;for(let j=0;j<L.n;j++)nodes.push({li,j,x:L.x,y:.6-sp/2+j*.085,prune:li>0&&li<3&&rnd(li*10+j+1)<.45,id:nodes.length})});
+const edges=[];
+for(let li=0;li<3;li++){const A=nodes.filter(n=>n.li===li),B=nodes.filter(n=>n.li===li+1);A.forEach(a=>B.forEach(b=>{const k=edges.length;edges.push({a,b,w:rnd(k+3),live:rnd(k+7)<.42,rel:rnd(k+11),neg:rnd(k+19)<.22})}))}
+const outs=['smooth','ridged','woven'];
+const K=[[0,.80,1.6],[.05,.80,1.6],[.25,1.5,1.8],[.5,2.64,1.6],[.75,1.75,3.8],[.97,2.72,1.15],[1,2.72,1.15]];
+function cam(p){for(let i=0;i<K.length-1;i++){const a=K[i],b=K[i+1];if(p<=b[0]){const t=ss((p-a[0])/(b[0]-a[0]));return[lerp(a[1],b[1],t),lerp(a[2],b[2],t)]}}return[K[6][1],K[6][2]]}
+
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+function readP(){const r=reel.getBoundingClientRect(),d=r.height-innerHeight;let p=d>0?cl(-r.top/d):0;if(mq.matches)p=Math.round(p*4)/4;P=p;return r}
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+function draw(){
+  const p=P,t=T,still=mq.matches;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
+  const wide=W>=900;
+  const R=wide?{x:W*.44,y:H*.06,w:W*.46,h:H*.86}:{x:0,y:56,w:W,h:Math.max(260,H*.5)};
+  const [cx,vw]=cam(p), s=Math.min(R.w/vw,R.h/1.0);
+  const X=x=>R.x+R.w/2+(x-cx)*s, Y=y=>R.y+R.h/2+(y-.6)*s, S=v=>v*s;
+
+  const tap=still?.85:.55+.45*Math.pow(Math.sin(t*1.7),2);
+  const pr=lerp(tap,1,seg(p,.06,.16));
+  const a2=seg(p,.08,.2), xe=lerp(1.47,1.12,seg(p,.1,.25));
+  const a3=seg(p,.3,.42), act=seg(p,.38,.48);
+  const rv=seg(p,.58,.7)*(1-seg(p,.86,.93)), cp=seg(p,.85,.98);
+  const lab=(txt,x,y,a,al='center')=>{if(a<=.01)return;ctx.globalAlpha=a;ctx.fillStyle=C.label;ctx.font=`500 ${wide?14:13}px Archivo, Arial, sans-serif`;ctx.textAlign=al;ctx.fillText(txt,X(x),Y(y));ctx.globalAlpha=1};
+
+  const sa=wide?Math.max(1-seg(p,.08,.2),seg(p,.56,.68)):1;
+  ctx.globalAlpha=sa;
+  /* sensor plate + taxels */
+  const plate=G.step*2+.07;
+  ctx.fillStyle='rgba(0,0,0,.22)';rr(X(G.x-plate+.02),Y(G.y-plate+.03),S(plate*2),S(plate*2),S(.04));ctx.fill();
+  ctx.fillStyle='#0f3530';rr(X(G.x-plate),Y(G.y-plate),S(plate*2),S(plate*2),S(.04));ctx.fill();
+  ctx.strokeStyle='rgba(159,216,200,.28)';ctx.lineWidth=1;ctx.stroke();
+  taxels.forEach((q,i)=>{
+    const h=S(G.cell),x=X(q.x)-h/2,y=Y(q.y)-h/2,a=q.act*pr;
+    ctx.fillStyle=`rgba(143,211,193,${.07+.6*a})`;rr(x,y,h,h,S(.012));ctx.fill();
+    if(rv>0&&i!==0){ctx.globalAlpha=sa*rv*cl(q.act*1.15);ctx.fillStyle=C.pos;rr(x,y,h,h,S(.012));ctx.fill();ctx.globalAlpha=sa}
+  });
+  if(rv>0){const q=taxels[0],h=S(G.cell)+S(.03);ctx.globalAlpha=sa*rv;ctx.fillStyle=C.neg;rr(X(q.x)-S(G.cell)/2,Y(q.y)-S(G.cell)/2,S(G.cell),S(G.cell),S(.012));ctx.fill();
+    ctx.setLineDash([5,4]);ctx.strokeStyle=C.neg;ctx.lineWidth=2;rr(X(q.x)-h/2,Y(q.y)-h/2,h,h,S(.02));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=sa}
+  lab('taxel array',G.x,G.y+plate+.06,(1-rv)*sa);
+  lab('shortcut cue suppressed',G.x-plate,G.y+plate+.07,rv*sa,'start');
+
+  /* robotic fingertip */
+  const fw=.17, tipY=lerp(.405,.512,pr), fx=X(G.x+.02)-S(fw)/2, top=Y(-.7);
+  ctx.fillStyle='rgba(0,0,0,.18)';ctx.beginPath();ctx.ellipse(X(G.x+.04),Y(G.y-plate+.012),S(fw*.62*pr),S(.02*pr),0,0,7);ctx.fill();
+  const mg=ctx.createLinearGradient(fx,0,fx+S(fw),0);mg.addColorStop(0,'#5c7a74');mg.addColorStop(.45,'#c9d9d4');mg.addColorStop(1,'#6f8d87');
+  ctx.fillStyle=mg;rr(fx,top,S(fw),Y(tipY)-top,S(fw/2));ctx.fill();
+  ctx.fillStyle='rgba(12,41,37,.45)';[.2,.42].forEach(o=>{ctx.fillRect(fx,Y(tipY-o),S(fw),Math.max(2,S(.012)))});
+  ctx.fillStyle='rgba(232,240,237,.9)';ctx.beginPath();ctx.ellipse(fx+S(fw)/2,Y(tipY-.035),S(fw*.38),S(.03),0,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(fx+S(fw*.16),top,Math.max(2,S(.012)),Y(tipY-.06)-top);
+  lab('robotic fingertip',G.x+.12,wide?.33:.25,(1-a2)*sa,'start');
+
+  /* wires from taxel rows to traces */
+  ctx.lineWidth=1.2;
+  rows.forEach((rw,i)=>{const ty=G.y+(i-1.5)*G.step;ctx.strokeStyle='rgba(143,211,193,.25)';ctx.beginPath();ctx.moveTo(X(G.x+plate),Y(ty));ctx.bezierCurveTo(X(G.x+plate+.07),Y(ty),X(.66),Y(rw.y),X(.72),Y(rw.y));ctx.stroke()});
+
+  ctx.globalAlpha=1;
+  /* analog traces */
+  const xa=.72, stepX=Math.max(.004,2/s);
+  rows.forEach((rw,i)=>{
+    const amp=.034*rw.amp*(.25+.75*pr*taxels[i*4+1].act*1.4+.2);
+    const f=(x)=>rw.y-amp*(.62*Math.sin((x*rw.k)-t*3+rw.ph)+.38*Math.sin((x*rw.k*2.3)-t*4.1+rw.ph*2));
+    const pass=(col,w,a)=>{ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();for(let x=xa;x<=xe;x+=stepX){const y=Y(f(x));x===xa?ctx.moveTo(X(x),y):ctx.lineTo(X(x),y)}ctx.stroke();ctx.globalAlpha=1};
+    pass(C.trace,1.7,.9);
+    if(rv>0)pass(C.pos,2.2,rv*rw.rel);
+  });
+  lab('analog signals',(xa+xe)/2,.31,(1-a3*.6)*(1-rv));
+
+  /* encoder + spikes */
+  const ra=wide?Math.max(1-seg(p,.34,.46),seg(p,.56,.68)*(1-seg(p,.86,.95))):1;
+  if(a2>0){
+    ctx.globalAlpha=a2*ra;ctx.setLineDash([4,5]);ctx.strokeStyle='rgba(241,247,244,.5)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(xe),Y(.33));ctx.lineTo(X(xe),Y(.79));ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+    lab('spike encoding',xe,.85,a2*ra*(1-rv)*(1-cp));
+    const xs=xe+.03, xEnd=2.08, L=xEnd-xs;
+    rows.forEach((rw,i)=>{
+      ctx.strokeStyle=rv>0&&rw.rel>.5?C.pos:C.spike;ctx.lineWidth=Math.max(1.6,S(.008));
+      for(let k=0;k<rw.n;k++){const u=frac(rnd(i*50+k)+(still?0:t*.07)+p*.4);const x=xs+u*L;const fade=Math.min(1,u*8,(1-u)*8);
+        ctx.globalAlpha=a2*ra*fade*(rv>0?lerp(1,.35+rw.rel*.65,rv):1);ctx.beginPath();ctx.moveTo(X(x),Y(rw.y-.026));ctx.lineTo(X(x),Y(rw.y+.026));ctx.stroke()}
+      ctx.globalAlpha=1;
+    });
+  }
+
+  /* chip (behind network) */
+  if(cp>0){
+    const sd=S(lerp(.62,.4,cp)), ccx=X(2.72), ccy=Y(.6), h=sd/2;
+    ctx.globalAlpha=cp;
+    ctx.fillStyle='rgba(0,0,0,.28)';rr(ccx-h+S(.02),ccy-h+S(.028),sd,sd,S(.03));ctx.fill();
+    ctx.strokeStyle=C.pin;ctx.lineWidth=Math.max(2,S(.012));
+    for(let k=0;k<7;k++){const o=-h+sd*(k+1)/8,pl=S(.045);ctx.beginPath();
+      ctx.moveTo(ccx+o,ccy-h);ctx.lineTo(ccx+o,ccy-h-pl);ctx.moveTo(ccx+o,ccy+h);ctx.lineTo(ccx+o,ccy+h+pl);
+      ctx.moveTo(ccx-h,ccy+o);ctx.lineTo(ccx-h-pl,ccy+o);ctx.moveTo(ccx+h,ccy+o);ctx.lineTo(ccx+h+pl,ccy+o);ctx.stroke()}
+    const cg=ctx.createLinearGradient(ccx-h,ccy-h,ccx+h,ccy+h);cg.addColorStop(0,C.chip);cg.addColorStop(1,C.chip2);
+    ctx.fillStyle=cg;rr(ccx-h,ccy-h,sd,sd,S(.03));ctx.fill();
+    ctx.strokeStyle='rgba(180,225,212,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ccx-h+S(.03),ccy-h+1);ctx.lineTo(ccx+h-S(.03),ccy-h+1);ctx.moveTo(ccx-h+1,ccy-h+S(.03));ctx.lineTo(ccx-h+1,ccy+h-S(.03));ctx.stroke();
+    ctx.strokeStyle='rgba(143,211,193,.35)';ctx.lineWidth=1;rr(ccx-h*.74,ccy-h*.74,h*1.48,h*1.48,S(.015));ctx.stroke();
+    ctx.globalAlpha=1;
+    lab('compact student model, running on-device',2.72,.6+lerp(.31,.2,cp)+.07,cp);
+  }
+
+  /* network */
+  if(a3>0){
+    const np=n=>({x:lerp(n.x,2.72+(n.x-2.685)*.42,cp),y:lerp(n.y,.6+(n.y-.6)*.5,cp)});
+    const na=n=>a3*(n.prune?1-cp:1);
+    rows.forEach(rw=>{nodes.filter(n=>n.li===0).forEach(n=>{const q=np(n);ctx.globalAlpha=a3*.18*(1-cp*.5);ctx.strokeStyle=C.trace;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(2.1),Y(rw.y));ctx.lineTo(X(q.x),Y(q.y));ctx.stroke()})});
+    edges.forEach(e=>{const A=np(e.a),B=np(e.b),al=Math.min(na(e.a),na(e.b));if(al<=0)return;
+      ctx.globalAlpha=1;ctx.strokeStyle=C.edge+(.14*al)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(A.x),Y(A.y));ctx.lineTo(X(B.x),Y(B.y));ctx.stroke();
+      if(rv>0&&e.rel>.45){ctx.globalAlpha=rv*al*(.25+.6*e.rel);ctx.strokeStyle=e.neg?C.neg:C.pos;ctx.lineWidth=1+3*e.rel;ctx.beginPath();ctx.moveTo(X(A.x),Y(A.y));ctx.lineTo(X(B.x),Y(B.y));ctx.stroke()}
+      if(e.live&&act>0){const f=still?frac(p*5+e.w):frac(t*.55+e.w*3);ctx.globalAlpha=act*al*(1-rv*.8);ctx.fillStyle=C.spike;ctx.beginPath();ctx.arc(X(lerp(A.x,B.x,f)),Y(lerp(A.y,B.y,f)),Math.max(2,S(.009)),0,7);ctx.fill()}
+      if(rv>0&&e.rel>.6){const f=still?.5:1-frac(t*.45+e.rel*3);ctx.globalAlpha=rv*al;ctx.fillStyle=e.neg?C.neg:C.pos;ctx.beginPath();ctx.arc(X(lerp(A.x,B.x,f)),Y(lerp(A.y,B.y,f)),Math.max(2.4,S(.011)),0,7);ctx.fill()}
+    });
+    ctx.globalAlpha=1;
+    const rN=Math.max(4,S(lerp(.024,.016,cp)));
+    nodes.forEach(n=>{const q=np(n),al=na(n);if(al<=0)return;const x=X(q.x),y=Y(q.y);
+      ctx.globalAlpha=al;ctx.fillStyle=C.node;ctx.beginPath();ctx.arc(x,y,rN,0,7);ctx.fill();
+      ctx.strokeStyle=C.nodeEdge;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(x,y,rN,Math.PI*.9,Math.PI*1.75);ctx.stroke();
+      if(act>0){const fl=still?.6:.5+.5*Math.sin(t*3.2+n.id*1.9);ctx.globalAlpha=al*act*fl*.85;ctx.fillStyle=C.spike;ctx.beginPath();ctx.arc(x,y,rN*.45,0,7);ctx.fill()}
+      if(n.li===3&&n.j===1&&act>0){ctx.globalAlpha=al*act;ctx.strokeStyle=rv>0?C.pos:C.spike;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,rN+5,0,7);ctx.stroke()}
+      if(n.li===3)lab(outs[n.j],q.x+.06,q.y+.012,al*(1-cp),'start');
+    });
+    ctx.globalAlpha=1;
+    lab('spiking neural network',2.68,.28,a3*(1-cp)*(1-rv));
+    lab('relevance flows back to the input (LRP)',2.0,.24,rv);
+  }
+  /* keep the world out of the copy area, then paint the background behind it */
+  ctx.globalCompositeOperation='destination-out';
+  if(wide){const m=ctx.createLinearGradient(R.x-150,0,R.x+16,0);m.addColorStop(0,'#000');m.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=m;ctx.fillRect(0,0,R.x+16,H)}
+  else{const yb=R.y+R.h,m=ctx.createLinearGradient(0,yb-24,0,yb+40);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(1,'#000');ctx.fillStyle=m;ctx.fillRect(0,yb-24,W,H)}
+  ctx.globalCompositeOperation='destination-over';
+  ctx.fillStyle=C.dots;const st=.1,x0=Math.floor((cx-vw)/st)*st;
+  for(let x=x0;x<cx+vw;x+=st){const sx=X(x);if(sx<-4||sx>W+4)continue;for(let y=-.4;y<1.6;y+=st){const sy=Y(y);if(sy<-4||sy>H+4)continue;ctx.fillRect(sx-1,sy-1,2,2)}}
+  const gl=ctx.createRadialGradient(R.x+R.w/2,R.y+R.h/2,0,R.x+R.w/2,R.y+R.h/2,Math.max(R.w,R.h)*.6);
+  gl.addColorStop(0,'rgba(46,125,107,.30)');gl.addColorStop(1,'rgba(46,125,107,0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,0,W*.3,H);g.addColorStop(0,C.bg1);g.addColorStop(1,C.bg2);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='source-over';
+}
+
+function frame(ts){raf=0;if(!mq.matches&&vis){T+=Math.min(.05,lastTs?(ts-lastTs)/1000:0)}lastTs=ts;const r=readP();draw();ui(r);if(vis&&!mq.matches)raf=requestAnimationFrame(frame)}
+function kick(){if(!raf)raf=requestAnimationFrame(frame)}
+function ui(r){
+  const i=Math.min(4,Math.round(P*4));
+  railB.forEach((b,k)=>b.setAttribute('aria-current',k===i?'true':'false'));
+  hint.style.opacity=P>.02?0:1;
+  prog.style.transform=`scaleX(${P})`;
+  nav.classList.toggle('solid',r.bottom<70);
+}
+railB.forEach((b,k)=>b.addEventListener('click',()=>{stop();scrollTo({top:reel.offsetTop+k*innerHeight,behavior:mq.matches?'auto':'smooth'})}));
+
+/* play the reel: auto-scroll through the chapters */
+const pb=document.getElementById('play'),pl=pb.querySelector('span');let auto=0;
+function stop(){if(auto){cancelAnimationFrame(auto);auto=0}pl.textContent='Play the reel'}
+pb.addEventListener('click',()=>{
+  if(auto){stop();return}
+  const y1=reel.offsetTop+reel.offsetHeight-innerHeight;let y0=scrollY;
+  if(y0>=y1-4)y0=reel.offsetTop;
+  if(mq.matches){scrollTo(0,reel.offsetTop+reel.offsetHeight);return}
+  const dur=Math.max(3000,(y1-y0)/Math.max(1,y1-reel.offsetTop)*20000),t0=performance.now();
+  pl.textContent='Pause the reel';
+  const step=now=>{const k=cl((now-t0)/dur);scrollTo(0,y0+(y1-y0)*(k<.5?2*k*k:1-((-2*k+2)**2)/2));if(k<1&&auto)auto=requestAnimationFrame(step);else stop()};
+  auto=requestAnimationFrame(step);
+});
+['wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(auto)stop()},{passive:true}));
+
+const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){lastTs=0;kick()}});io.observe(reel);
+const ro=new ResizeObserver(()=>{size();kick()});ro.observe(cv);
+addEventListener('scroll',kick,{passive:true});
+mq.addEventListener('change',kick);
+if(document.fonts)document.fonts.ready.then(kick);
+size();kick();
+}
+</script>
+</body>
+</html>
